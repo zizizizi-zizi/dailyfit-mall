@@ -203,7 +203,39 @@ const state = {
 // ===================================================
 const won = (n) => n.toLocaleString("ko-KR") + "원";
 const salePrice = (p) => Math.round(p.price * (100 - p.discount) / 100 / 100) * 100;
-const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+// admin.html shares this versioned store. Only reviewed, published sections
+// enter the customer view; the original catalog is never a publication fallback.
+const ADMIN_STORAGE_KEY = "dailyfit.admin.v1";
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const positive = value => String(value ?? "").trim() !== "" && Number.isFinite(Number(value)) && Number(value) > 0;
+function reviewedProduct(product) {
+  const result = { ...product, measure: null, model: null };
+  try {
+    const store = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY));
+    const record = store?.version === 1 ? store.products?.[product.id] : null;
+    if (!record || !record.number?.trim() || !record.name?.trim()) return result;
+    const sizes = product.sizes.map(s => s.size);
+    const measurement = record.measurement;
+    if (measurement?.status === "검수 완료" && measurement.published === true && measurement.source?.trim() &&
+        sizes.every(size => positive(measurement.rows?.[size]?.["허리"]) && positive(measurement.rows?.[size]?.["총장"]))) {
+      const extras = Array.isArray(measurement.extras) ? measurement.extras.filter(c => typeof c === "string" && c !== "허리" && c !== "총장" && sizes.some(s => positive(measurement.rows[s][c]))) : [];
+      const cols = ["허리", "총장", ...new Set(extras)];
+      result.measure = { cols: cols.map(escapeHTML), rows: Object.fromEntries(sizes.map(size => [size,
+        cols.map(c => positive(measurement.rows[size][c]) ? Number(measurement.rows[size][c]) : "—")])) };
+    }
+    const model = record.model;
+    if (model?.status === "검수 완료" && model.published === true && model.source?.trim() && model.permission === "공개 가능" && positive(model.height) && sizes.includes(model.size)) {
+      result.model = { height: Number(model.height), size: escapeHTML(model.size) };
+    }
+    // Product names are user input and are interpolated in the existing templates.
+    if (result.measure || result.model) result.name = escapeHTML(record.name);
+  } catch { /* Unavailable or damaged storage keeps unverified data hidden. */ }
+  return result;
+}
+const findProduct = (id) => {
+  const product = PRODUCTS.find((p) => p.id === id);
+  return product ? reviewedProduct(product) : undefined;
+};
 const cartCount = () => state.cart.reduce((s, i) => s + i.qty, 0);
 
 function go(page, productId) {
@@ -252,7 +284,7 @@ function topBar(withBack) {
 // ===================================================
 function HomePage() {
   const cats = ["전체", "상의", "하의", "아우터", "가방"];
-  const list = PRODUCTS.filter((p) => state.category === "전체" || p.category === state.category);
+  const list = PRODUCTS.filter((p) => state.category === "전체" || p.category === state.category).map(reviewedProduct);
   return `${topBar(false)}
     <div class="banner"><b>데일리 베이직 위크</b><span>매일 입기 좋은 기본템 최대 30% 할인</span></div>
     <div class="chips">${cats.map((c) => `<button class="chip ${c === state.category ? "on" : ""}" onclick="state.category='${c}'; render()">${c}</button>`).join("")}</div>
@@ -414,6 +446,11 @@ function render() {
   const pages = { home: HomePage, detail: DetailPage, cart: CartPage, done: DonePage };
   document.getElementById("app").innerHTML = pages[state.page]();
 }
+// The storage event updates an already-open customer tab after approval/reset.
+window.addEventListener("storage", event => {
+  if (event.key === ADMIN_STORAGE_KEY || event.key === null) render();
+});
+window.addEventListener("pageshow", () => render());
 render();
 </script>
 </body>
