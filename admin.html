@@ -9,20 +9,23 @@
   button,input,select,textarea{font:inherit} button,a,input,select,textarea{touch-action:manipulation} button{cursor:pointer;border:1px solid #d5dbe2;border-radius:8px;background:white;color:inherit;padding:9px 14px;font-weight:600} button:disabled{cursor:not-allowed;background:#edf0f3;color:#737c88} button:focus-visible,a:focus-visible{outline:3px solid #526fd3;outline-offset:3px} a{color:#324e9e} h1,h2,h3,p{margin:0} h1{font-size:24px;letter-spacing:-1px} h2{font-size:18px} h3{font-size:15px} small,.muted{color:#657182} .header{background:white;border-bottom:1px solid #e1e5eb;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap} .brand{font-size:17px;font-weight:800} .eyebrow{font-size:11px;letter-spacing:2px;color:#758093} .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.roles{display:flex;background:#f1f3f6;padding:4px;border-radius:10px;gap:4px}.roles button{border:0;background:transparent}.roles button[aria-pressed=true]{background:#243d6c;color:white;box-shadow:0 2px 4px #17212b20}
   main{max-width:1250px;margin:28px auto;padding:0 24px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:12px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px}.panel{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;margin-bottom:18px}.products{padding:8px}.product{width:100%;text-align:left;border:0;border-radius:8px;padding:14px 12px;margin:2px 0;font-weight:400}.product[aria-current=true]{background:#ecf1fb;box-shadow:inset 3px 0 #36558c}.product b{display:block;font-size:14px}.product small{display:block;margin-bottom:6px}.pill{display:inline-block;background:#edf0f4;color:#4d5c70;font-size:11px;border-radius:5px;padding:2px 7px;font-weight:600}.pill[data-status="검수 완료"]{background:#e5f4ed;color:#206344}.pill[data-status="검수 대기"]{background:#fff1d9;color:#845613}.pill[data-status="수정 요청"]{background:#fce9e7;color:#a03e35}.check-needed{color:#9a651b;font-size:12px;margin-left:8px}.workflow{font-size:12px;color:#657182;margin:16px 0}.section-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:18px}.step{font-size:11px;color:#59739b;letter-spacing:1px;font-weight:700}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:block;font-size:13px;font-weight:600}.field input,.field select,.field textarea{display:block;margin-top:6px;width:100%;border:1px solid #cbd3de;border-radius:7px;padding:9px 11px;background:white;color:#17212b}.field textarea{resize:vertical;min-height:80px}.field input:disabled,.field select:disabled,.field textarea:disabled{background:#f6f7f9;color:#526071}.wide{grid-column:1/-1}.help{font-weight:400;font-size:12px;color:#657182;margin-top:6px}.scroll{overflow-x:auto;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{background:#f6f8fb;color:#526071}td,th{border-bottom:1px solid #e5e9ef;padding:10px}td input{width:100%;min-width:76px;max-width:130px;padding:8px;border:1px solid #cbd3de;border-radius:6px;font:inherit}td input:disabled{background:#f6f7f9;color:#526071}.action-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #edf0f4;margin-top:18px;padding-top:16px}.primary{background:#243d6c;color:white;border-color:#243d6c}.danger{color:#a03e35}.validation{font-size:12px;color:#965128;margin-top:12px}.validation ul{margin:4px 0;padding-left:20px}.good{color:#206344}.note{padding:12px 16px;background:#eef2f8;border-radius:8px;font-size:12px;color:#526071;margin-bottom:18px}.review-note{background:#fff6eb;color:#80531f;padding:10px 12px;margin-top:14px;border-radius:6px;white-space:pre-wrap}.status-line{font-size:12px}.optional{display:flex;gap:8px;align-items:end;margin-bottom:18px;flex-wrap:wrap}.optional .field{flex:1;max-width:250px}.error{background:#fff0ee;color:#a03e35;border:1px solid #edc1bb;padding:12px 24px}.saved{font-size:12px;color:#206344;min-height:20px}footer{font-size:12px;color:#657182;margin:20px 0 40px}
   @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.layout>aside,.layout>div{min-width:0}.products{display:flex;overflow-x:auto}.product{flex:0 0 210px}.header{padding:14px 16px}main{padding:0 14px;margin-top:20px}.panel{padding:16px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.tools{gap:7px}.intro{align-items:start}}
+  .checkbox{display:flex;align-items:flex-start;gap:9px;margin:16px 0;font-size:13px}.checkbox input{flex:none;margin-top:5px;width:17px;height:17px}.legacy{padding:16px;border:1px solid #ebd6af;background:#fffaf0;border-radius:8px;margin:18px 0}.legacy p{margin:8px 0}.history-table{table-layout:fixed;min-width:650px}.history-table th:nth-child(1){width:140px}.history-table th:nth-child(2){width:130px}.history-table th:nth-child(3){width:125px}.history-table td{vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}dialog{border:1px solid #d5dbe2;border-radius:12px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#17212b99}#preview-validation{white-space:pre-wrap;margin-bottom:12px}#preview-frame{display:block;width:100%;height:65dvh;min-height:260px;border:1px solid #d5dbe2;border-radius:8px}.tools,.roles{max-width:100%;flex-wrap:wrap}.section-head>div{min-width:0}.review-note,.help{overflow-wrap:anywhere}th{white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="header">
   <div><div class="eyebrow">DAILYFIT / ADMIN</div><div class="brand">데일리핏 · 운영자 페이지</div></div>
-  <div class="tools"><div class="roles" role="group" aria-label="역할 전환"><button id="author-role" type="button" aria-pressed="true">작성자</button><button id="reviewer-role" type="button" aria-pressed="false">검토자</button></div><a href="a.html" target="_blank" rel="noopener">고객 화면 ↗</a><button id="reset" type="button" class="danger">데이터 초기화</button></div>
+  <div class="tools"><div class="roles" role="group" aria-label="역할 전환"><button id="author-role" type="button" aria-pressed="true">작성자</button><button id="reviewer-role" type="button" aria-pressed="false">검토자</button><button id="manager-role" type="button" aria-pressed="false">운영 관리자</button></div><a href="a.html" target="_blank" rel="noopener">고객 화면 ↗</a><button id="reset" type="button" class="danger">데이터 초기화</button></div>
 </header>
 <div id="storage-error" class="error" role="alert" hidden></div>
 <main>
   <div class="intro"><div><p class="step">PRODUCT INFORMATION</p><h1>상품 정보 검수</h1><p id="role-description" class="muted"></p></div><p id="saved" class="saved" role="status" aria-live="polite"></p></div>
-  <p class="note">같은 브라우저에서 작성자 → 검토자로 전환해 테스트하세요. 실측표와 모델 정보는 각각 검수하며, 승인하면 고객 화면에 바로 반영됩니다. 신규 등록 정보의 고객 화면 노출은 기본적으로 꺼둡니다.</p>
+  <p class="note">작성자 → 검토자 → 운영 관리자로 전환해 테스트하세요. 실측표와 모델 정보는 각각 검수하고 운영 관리자가 게시합니다. 수정 중에는 마지막 게시값이 유지됩니다.</p>
   <div class="layout"><aside><nav id="products" class="panel products" aria-label="상품 목록"></nav><p class="workflow">미입력 → 작성 중 → 검수 대기 → 검수 완료<br>보완이 필요하면 수정 요청</p></aside><div id="editor"></div></div>
+  <section class="panel" id="history" aria-label="변경 이력"><div class="section-head"><h2>변경 이력</h2></div><p class="help">선택한 상품의 수정자·수정일·변경 항목·검수 및 게시 처리자를 표시합니다. 시간은 한국 표준시입니다. 로그인 없는 테스트이므로 처리자는 선택한 역할로 기록되며 실제 계정 인증 기록은 아닙니다. 이전 버전에 없던 이력은 생성하지 않습니다.</p><div class="scroll"><table class="history-table"><thead><tr><th scope="col">수정일 · 처리일</th><th scope="col">수정자 · 처리자</th><th scope="col">처리</th><th scope="col">변경 항목 · 변경 전 → 변경 후</th></tr></thead><tbody id="history-body"></tbody></table></div><button id="more-history" hidden>이전 이력 더 보기</button></section>
   <footer>입력 내용은 이 브라우저에 저장됩니다. admin.html과 a.html은 같은 주소의 사이트에서 열어주세요.</footer>
 </main>
+<dialog id="preview-dialog" aria-labelledby="preview-title"><div class="section-head"><div><h2 id="preview-title">고객 화면 미리보기</h2><p class="help">현재 수정본 · 저장·게시 및 고객 이벤트에 영향 없음</p></div><button id="close-preview">닫기</button></div><p id="preview-validation" class="help"></p><iframe id="preview-frame" title="현재 수정본 고객 화면" src="about:blank"></iframe></dialog>
 <script>
 const STORAGE_KEY = 'dailyfit.admin.v1';
 const CATALOG = [
@@ -163,45 +166,111 @@ const CATALOG = [
   }
 ];
 const STATUSES = ['미입력','작성 중','검수 대기','검수 완료','수정 요청'];
+const ROLES = {author:'작성자',reviewer:'검토자',manager:'운영 관리자'};
+const SECTION_NAMES = {measurement:'실측표',model:'모델 정보'};
+const THIGH = '허벅지 단면';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const positive = value => String(value ?? '').trim() !== '' && Number.isFinite(Number(value)) && Number(value) > 0;
-let role = 'author', selectedId = CATALOG[0].id, store, storageOK = true;
-function initialStore(blank = false) {
-  return {version:1,products:Object.fromEntries(CATALOG.map(p => {
-    const cols = p.measure?.cols || [];
-    const extras = cols.filter(c => !['허리','총장'].includes(c));
-    const section = exists => ({status:exists ? '작성 중' : '미입력',needsConfirmation:exists,published:false,source:'',feedback:''});
-    return [p.id,{number:p.id,name:p.name,
-      measurement:{...section(!blank && !!p.measure),extras,rows:Object.fromEntries(p.sizes.map(size => [size,Object.fromEntries(['허리','총장',...extras].map(col => [col,!blank && cols.includes(col) ? String(p.measure.rows[size]?.[cols.indexOf(col)] ?? '') : '']))]))},
-      model:{...section(!blank && !!p.model),height:!blank && p.model ? String(p.model.height) : '',size:!blank && p.model ? p.model.size : '',permission:''}}];
-  }))};
+const clone = value => JSON.parse(JSON.stringify(value));
+const now = () => new Date().toISOString();
+let role = 'author', selectedId = CATALOG[0].id, store, storageOK = true, lastSaved, historyLimit = 30;
+const product = () => CATALOG.find(p => p.id === selectedId);
+const record = () => store.products[selectedId];
+const actor = () => `${ROLES[role]}(테스트)`;
+function history(action,changes,section = '',by = actor(),productId = selectedId) {
+  store.history.push({at:now(),actor:by,productId,section,action,changes});
 }
-function showError(message) { storageOK = false; const el = document.getElementById('storage-error'); el.hidden = false; el.textContent = message; }
+function snapshot(r,key,by = actor()) {
+  return {number:r.number,name:r.name,data:clone(r[key]),visible:true,publishedAt:now(),publishedBy:by};
+}
+// Record publication diffs as individual business fields, not opaque snapshots.
+function publicationChanges(before,after,key) {
+  const flatten = live => {
+    if (!live) return {};
+    const s = live.data, fields = {'상품번호':live.number,'상품명':live.name,'정보 확인 자료':s.source,'검수 처리자':s.reviewedBy,'검수 처리일':s.reviewedAt,'고객 화면 노출':live.visible ? '켜짐' : '꺼짐'};
+    if (key === 'measurement') {
+      Object.assign(fields,{'측정 방법':s.method,'허벅지 단면 측정 방법':s.thighMethod,'허벅지 단면 확인 자료':s.thighSource,'실제 단면 측정값 확인':s.thighConfirmed,'기존 값 측정 기준 확인 기록':s.legacyReason});
+      for (const [size,row] of Object.entries(s.rows)) for (const [col,value] of Object.entries(row)) fields[`${size} ${col}(cm)`] = value;
+    } else Object.assign(fields,{'모델 키(cm)':s.height,'모델 착용 사이즈':s.size,'모델 정보 공개 가능 여부':s.permission});
+    return fields;
+  };
+  const oldValues = flatten(before), newValues = flatten(after);
+  const changes = [...new Set([...Object.keys(oldValues),...Object.keys(newValues)])].filter(field => (oldValues[field] ?? '') !== (newValues[field] ?? '')).map(field => ({field,before:oldValues[field] ?? '',after:newValues[field] ?? ''}));
+  changes.push({field:'게시일',before:before?.publishedAt || '',after:after.publishedAt});
+  return changes;
+}
+function initialStore(blank = false) {
+  const data = {version:2,products:{},history:[]};
+  CATALOG.forEach(p => {
+    const cols = p.measure?.cols || [], extras = cols.filter(c => !['허리','총장','허벅지',THIGH].includes(c));
+    const section = exists => ({status:exists ? '작성 중' : '미입력',needsConfirmation:exists,confirmed:false,source:'',feedback:'',reviewedBy:'',reviewedAt:''});
+    data.products[p.id] = {number:p.id,name:p.name,live:{measurement:null,model:null},
+      measurement:{...section(!blank && !!p.measure),method:'',thighMethod:'',thighSource:'',thighConfirmed:false,legacyReason:'',
+        legacyThigh:!blank && cols.includes('허벅지') ? {rows:Object.fromEntries(p.sizes.map(size => [size,String(p.measure.rows[size]?.[cols.indexOf('허벅지')] ?? '')])),resolved:false} : null,
+        extras,rows:Object.fromEntries(p.sizes.map(size => [size,Object.fromEntries(['허리','총장',THIGH,...extras].map(col => [col,!blank && cols.includes(col) && col !== THIGH ? String(p.measure.rows[size]?.[cols.indexOf(col)] ?? '') : '']))]))},
+      model:{...section(!blank && !!p.model),height:!blank && p.model ? String(p.model.height) : '',size:!blank && p.model ? p.model.size : '',permission:''}};
+  });
+  return data;
+}
+// Keep only the previous, already-published values as the baseline. Importing
+// an old draft never approves it, and uncertain thigh values are quarantined.
+function migrateV1(old) {
+  const next = initialStore(true);
+  CATALOG.forEach(p => {
+    const previous = old.products?.[p.id];
+    if (!previous || typeof previous.number !== 'string' || typeof previous.name !== 'string') throw new Error('schema');
+    const r = next.products[p.id]; r.number = previous.number; r.name = previous.name;
+    for (const key of ['measurement','model']) {
+      const s = previous[key]; if (!s || !STATUSES.includes(s.status) || typeof s.source !== 'string') throw new Error('schema');
+      const imported = {...r[key],...clone(s),confirmed:false,needsConfirmation:s.status !== '미입력',reviewedBy:'',reviewedAt:''};
+      delete imported.published;
+      if (key === 'measurement') {
+        if (!Array.isArray(s.extras) || !p.sizes.every(size => s.rows?.[size])) throw new Error('schema');
+        const legacyCols = s.extras.filter(c => typeof c === 'string' && c.includes('허벅지'));
+        imported.extras = s.extras.filter(c => typeof c === 'string' && !c.includes('허벅지') && !['허리','총장'].includes(c));
+        imported.legacyThigh = legacyCols.length ? {rows:Object.fromEntries(p.sizes.map(size => [size,String(s.rows[size][legacyCols[0]] ?? '')])),resolved:false} : null;
+        imported.rows = Object.fromEntries(p.sizes.map(size => [size,Object.fromEntries(['허리','총장',THIGH,...imported.extras].map(col => [col,col === THIGH ? '' : String(s.rows[size][col] ?? '')]))]));
+      } else if (!['height','size','permission'].every(field => typeof s[field] === 'string')) throw new Error('schema');
+      // Existing approval is historical; the imported draft requires a new check.
+      imported.status = s.status === '미입력' ? '미입력' : '작성 중';
+      r[key] = imported;
+      if (s.status === '검수 완료' && s.published === true) {
+        const baseline = clone(imported); baseline.status = '검수 완료';
+        r.live[key] = {number:r.number,name:r.name,data:baseline,visible:true,publishedAt:'',publishedBy:'이전 버전 · 처리자 기록 없음',imported:true};
+      }
+    }
+    next.history.push({at:now(),actor:'시스템',productId:p.id,section:'',action:'이전 데이터 불러오기',changes:[{field:'기존 게시값',before:'이전 버전',after:'보존 · 허벅지 측정 기준은 확인 필요. 이전 수정·검수·게시 처리자 기록 없음'}]});
+  });
+  return next;
+}
 function validStore(value) {
-  return value?.version === 1 && CATALOG.every(p => {
+  return value?.version === 2 && Array.isArray(value.history) && CATALOG.every(p => {
     const r = value.products?.[p.id];
-    return r && typeof r.number === 'string' && typeof r.name === 'string' &&
+    return r && typeof r.number === 'string' && typeof r.name === 'string' && r.live &&
       ['measurement','model'].every(key => {
-        const s = r[key]; return s && STATUSES.includes(s.status) && typeof s.source === 'string' && typeof s.feedback === 'string' && typeof s.published === 'boolean';
+        const s = r[key]; return s && STATUSES.includes(s.status) && typeof s.source === 'string' && typeof s.feedback === 'string' && typeof s.confirmed === 'boolean' &&
+          (r.live[key] === null || (r.live[key]?.data && typeof r.live[key].visible === 'boolean'));
       }) && Array.isArray(r.measurement.extras) && r.measurement.extras.every(c => typeof c === 'string') &&
+      ['method','thighMethod','thighSource','legacyReason'].every(key => typeof r.measurement[key] === 'string') &&
       p.sizes.every(size => r.measurement.rows?.[size] && typeof r.measurement.rows[size] === 'object') &&
       ['height','size','permission'].every(key => typeof r.model[key] === 'string');
   });
 }
+function showError(message) { storageOK = false; const el = document.getElementById('storage-error'); el.hidden = false; el.textContent = message; }
 function load() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw === null) { store = initialStore(); localStorage.setItem(STORAGE_KEY,JSON.stringify(store)); }
-    else { const parsed = JSON.parse(raw); if (!validStore(parsed)) throw new Error('schema'); store = parsed; }
-    storageOK = true; document.getElementById('storage-error').hidden = true;
+    const raw = localStorage.getItem(STORAGE_KEY), parsed = raw === null ? initialStore() : JSON.parse(raw);
+    store = parsed.version === 1 ? migrateV1(parsed) : parsed;
+    if (!validStore(store)) throw new Error('schema');
+    if (raw === null) store.history.push({at:now(),actor:'시스템',productId:'',section:'',action:'기존 상품 불러오기',changes:[{field:'초기값',before:'',after:'확인 필요 · 신규 승인·게시 없음'}]});
+    if (raw === null || parsed.version === 1) localStorage.setItem(STORAGE_KEY,JSON.stringify(store));
+    lastSaved = clone(store); storageOK = true; document.getElementById('storage-error').hidden = true;
   } catch { store = initialStore(true); showError('브라우저 저장 내용을 읽을 수 없습니다. 저장 권한을 확인하거나 데이터 초기화 후 다시 시도해주세요.'); }
 }
-function persist(message = '브라우저에 저장됨') {
-  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(store)); document.getElementById('saved').textContent = message; return true; }
-  catch { showError('브라우저에 저장하지 못했습니다. 저장 공간과 권한을 확인한 뒤 새로고침해주세요. 변경 내용은 고객 화면에 반영되지 않았습니다.'); render(); return false; }
+function persist(message = '수정본 저장됨 · 기존 게시값 유지') {
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(store)); lastSaved = clone(store); document.getElementById('saved').textContent = message; return true; }
+  catch { if (lastSaved) store = clone(lastSaved); showError('저장하지 못했습니다. 저장 공간과 권한을 확인해주세요. 마지막 저장값을 유지합니다.'); render(); return false; }
 }
-const product = () => CATALOG.find(p => p.id === selectedId);
-const record = () => store.products[selectedId];
 function overall(r) {
   const states = [r.measurement.status,r.model.status];
   if (states.includes('수정 요청')) return '수정 요청';
@@ -216,11 +285,18 @@ function errors(key) {
   if (!r.number.trim()) missing.push('상품번호');
   if (!r.name.trim()) missing.push('상품명');
   if (!s.source.trim()) missing.push('정보 확인 자료');
+  if (!s.confirmed) missing.push('정보 확인 여부');
   if (key === 'measurement') {
+    if (!s.method.trim()) missing.push('측정 방법');
     p.sizes.forEach(size => {
       ['허리','총장'].forEach(col => { if (!positive(s.rows[size][col])) missing.push(`${size} ${col}(cm): 0보다 큰 숫자`); });
-      s.extras.forEach(col => { const v = s.rows[size][col]; if (String(v ?? '').trim() && !positive(v)) missing.push(`${size} ${col}(cm): 0보다 큰 숫자`); });
+      [THIGH,...s.extras].forEach(col => { const v = s.rows[size][col]; if (String(v ?? '').trim() && !positive(v)) missing.push(`${size} ${col}(cm): 0보다 큰 숫자`); });
     });
+    if (p.sizes.some(size => String(s.rows[size][THIGH] ?? '').trim())) {
+      if (!s.thighMethod.trim()) missing.push('허벅지 단면 측정 방법');
+      if (!s.thighSource.trim()) missing.push('허벅지 단면 확인 자료');
+      if (!s.thighConfirmed) missing.push('실제 단면 측정값 확인');
+    }
   } else {
     if (!positive(s.height)) missing.push('모델 키(cm): 0보다 큰 숫자');
     if (!p.sizes.includes(s.size)) missing.push('모델 착용 사이즈: 해당 상품의 사이즈 목록에서 선택');
@@ -228,17 +304,29 @@ function errors(key) {
   }
   return missing;
 }
-function markEdited(s) { s.status = '작성 중'; s.published = false; }
+function markEdited(s,field = '') {
+  s.status = '작성 중'; s.reviewedBy = ''; s.reviewedAt = '';
+  if (field !== 'confirmed') s.confirmed = false;
+  // Publishing is intentionally separate; no draft edit mutates r.live.
+}
 function validation(key) {
   const missing = errors(key);
   return missing.length ? `누락 또는 확인이 필요한 항목<ul>${missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : `<span class="good">필수 항목 입력 완료${['검수 대기','검수 완료'].includes(record()[key].status) ? '' : ' · 검수 요청 가능'}</span>`;
 }
+function liveSummary(key) {
+  const live = record().live[key];
+  return live?.visible ? `켜짐 · 마지막 게시값 유지${live.publishedAt ? ' · ' + new Date(live.publishedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}) : ''}` : '꺼짐';
+}
 function sectionFooter(key) {
-  const s = record()[key];
+  const s = record()[key], canPublish = storageOK && s.status === '검수 완료' && !errors(key).length && (key !== 'model' || s.permission === '공개 가능');
   return `<div id="${key}-validation" class="validation" aria-live="polite">${validation(key)}</div>
     ${s.feedback ? `<p class="review-note">수정 요청: ${esc(s.feedback)}</p>` : ''}
-    <div class="action-row"><p class="status-line">고객 화면 노출: <strong>${s.published ? '켜짐' : '꺼짐'}</strong>${key === 'model' && s.permission === '공개 불가' ? ' · 공개 불가 정보는 게시하지 않습니다.' : ''}</p>
-    <div class="tools">${role === 'author' ? `<button class="primary" data-action="request" data-section="${key}" ${!storageOK || errors(key).length || s.status === '검수 대기' || s.status === '검수 완료' ? 'disabled' : ''}>검수 요청</button>` : `<button class="primary" data-action="approve" data-section="${key}" ${!storageOK || s.status !== '검수 대기' || errors(key).length ? 'disabled' : ''}>승인</button><button data-action="revision" data-section="${key}" ${!storageOK || !['검수 대기','검수 완료'].includes(s.status) ? 'disabled' : ''}>수정 요청</button>${s.status === '검수 완료' ? `<button data-action="publish" data-section="${key}" ${!storageOK || errors(key).length || (key === 'model' && s.permission !== '공개 가능') ? 'disabled' : ''}>${s.published ? '노출 중지' : '게시'}</button>` : ''}`}</div></div>
+    <div class="action-row"><p class="status-line">고객 화면 노출: <strong>${esc(liveSummary(key))}</strong></p><div class="tools">
+    ${role === 'author' ? `<button class="primary" data-action="request" data-section="${key}" ${!storageOK || errors(key).length || ['검수 대기','검수 완료'].includes(s.status) ? 'disabled' : ''}>검수 요청</button>` : ''}
+    ${role === 'reviewer' ? `<button class="primary" data-action="approve" data-section="${key}" ${!storageOK || s.status !== '검수 대기' || errors(key).length ? 'disabled' : ''}>승인</button><button data-action="revision" data-section="${key}" ${!storageOK || !['검수 대기','검수 완료'].includes(s.status) ? 'disabled' : ''}>수정 요청</button>` : ''}
+    ${role === 'manager' ? `<button class="primary" data-action="publish" data-section="${key}" ${canPublish ? '' : 'disabled'}>게시</button><button data-action="stop" data-section="${key}" ${storageOK && record().live[key]?.visible ? '' : 'disabled'}>노출 중지</button>` : ''}</div></div>
+    ${s.status === '검수 완료' ? '<p class="help">검수 완료 · 운영 관리자가 게시해야 고객 화면에 반영됩니다.</p>' : ''}
+    ${key === 'model' && s.permission === '공개 불가' ? '<p class="help">공개 불가 수정본은 게시할 수 없습니다. 기존 게시값도 공개할 수 없으면 운영 관리자로 전환해 즉시 노출 중지하세요.</p>' : ''}
     ${role === 'reviewer' ? `<label class="field" style="margin-top:14px">수정 요청 사유<textarea data-feedback="${key}" ${!storageOK ? 'disabled' : ''}>${esc(s.feedback)}</textarea></label>` : ''}`;
 }
 function renderNav() {
@@ -246,24 +334,39 @@ function renderNav() {
   nav.innerHTML = CATALOG.map(p => `<button class="product" data-product="${p.id}" aria-current="${p.id === selectedId}"><small>${esc(store.products[p.id].number || '미입력')}</small><b>${esc(store.products[p.id].name || '미입력')}</b>${pill(overall(store.products[p.id]))}</button>`).join('');
   nav.scrollLeft = scrollLeft;
 }
+function checkbox(key,field,label,checked,disabled) {
+  return `<label class="checkbox"><input type="checkbox" data-section="${key}" data-field="${field}" ${checked ? 'checked' : ''} ${disabled}>${label}</label>`;
+}
 function render() {
   const r = record(), p = product(), disabled = role !== 'author' || !storageOK ? 'disabled' : '';
-  const heading = (key,title,step) => `<div class="section-head"><div><p class="step">${step}</p><h2>${title}</h2></div><div>${pill(r[key].status)}${r[key].needsConfirmation ? '<span class="check-needed">확인 필요</span>' : ''}</div></div>`;
-  document.getElementById('author-role').setAttribute('aria-pressed',String(role === 'author'));
-  document.getElementById('reviewer-role').setAttribute('aria-pressed',String(role === 'reviewer'));
-  document.getElementById('role-description').textContent = role === 'author' ? '상품 담당자 · 상품 정보를 등록·수정하고 검수 요청하세요.' : '검수 담당자 · 정확성과 공개 가능 여부를 확인하세요. 운영 관리자 역할로 게시·노출 중지도 테스트할 수 있습니다.';
+  const heading = (key,title,step) => `<div class="section-head"><div><p class="step">${step}</p><h2>${title} <small>수정본</small></h2></div><div>${pill(r[key].status)}${r[key].needsConfirmation ? '<span class="check-needed">확인 필요</span>' : ''}</div></div>`;
+  Object.keys(ROLES).forEach(key => document.getElementById(`${key}-role`).setAttribute('aria-pressed',String(role === key)));
+  document.getElementById('role-description').textContent = {author:'상품 담당자 · 수정본 등록·수정·검수 요청',reviewer:'검수 담당자 · 정확성과 공개 가능 여부 확인·승인·수정 요청',manager:'운영 관리자 · 검수 완료 수정본 게시·기존 게시값 노출 중지'}[role];
   renderNav();
-  document.getElementById('editor').innerHTML = `<section class="panel"><div class="section-head"><h2>상품 정보</h2>${pill(overall(r))}</div><div class="fields"><label class="field">상품번호<input data-identity="number" value="${esc(r.number)}" ${disabled}></label><label class="field">상품명<input data-identity="name" value="${esc(r.name)}" ${disabled}></label></div><p class="help">사이즈 목록: ${p.sizes.map(esc).join(' · ')} · 기존 상품의 사이즈 목록을 사용합니다.</p></section>
-    <section class="panel" id="measurement-section">${heading('measurement','실측표','01 / MEASUREMENTS')}<p class="help" style="margin-bottom:12px">사이즈별 허리·총장(cm)은 필수입니다. 허벅지 등 추가 치수는 실제 값을 확보한 경우에만 등록하세요. 빈칸은 고객 화면에 숫자로 표시하지 않습니다.</p>
-    <div class="scroll"><table><thead><tr><th>사이즈</th>${['허리','총장',...r.measurement.extras].map(c => `<th scope="col">${esc(c)}(cm)${r.measurement.extras.includes(c) && role === 'author' ? ` <button data-remove-col="${esc(c)}" ${disabled} aria-label="${esc(c)} 삭제">×</button>` : ''}</th>`).join('')}</tr></thead><tbody>${p.sizes.map(size => `<tr><th scope="row">${esc(size)}</th>${['허리','총장',...r.measurement.extras].map(col => `<td><input type="number" step="any" min="0" inputmode="decimal" aria-label="${esc(size)} ${esc(col)}(cm)" data-size="${esc(size)}" data-col="${esc(col)}" value="${esc(r.measurement.rows[size][col])}" placeholder="미입력" ${disabled}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    ${role === 'author' ? `<div class="optional"><label class="field">추가 치수 이름<input id="extra-name" placeholder="예: 허벅지" maxlength="30" ${disabled}></label><button data-action="add-col" ${disabled}>추가 치수 등록</button></div>` : ''}
-    <label class="field">정보 확인 자료<textarea data-section="measurement" data-field="source" placeholder="실측표의 출처 또는 확인 자료를 입력하세요" ${disabled}>${esc(r.measurement.source)}</textarea></label>${sectionFooter('measurement')}</section>
-    <section class="panel" id="model-section">${heading('model','모델 정보','02 / MODEL INFORMATION')}<div class="fields"><label class="field">모델 키(cm)<input type="number" min="0" step="any" inputmode="decimal" data-section="model" data-field="height" value="${esc(r.model.height)}" placeholder="미입력" ${disabled}></label>
-    <label class="field">모델 착용 사이즈<select data-section="model" data-field="size" ${disabled}><option value="">미입력</option>${p.sizes.map(size => `<option ${size === r.model.size ? 'selected' : ''}>${esc(size)}</option>`).join('')}</select></label>
-    <label class="field wide">모델 정보 공개 가능 여부<select data-section="model" data-field="permission" ${disabled}><option value="">미입력</option>${['공개 가능','공개 불가'].map(v => `<option ${v === r.model.permission ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label class="field wide">정보 확인 자료<textarea data-section="model" data-field="source" placeholder="모델 정보와 공개 가능 여부의 확인 자료를 입력하세요" ${disabled}>${esc(r.model.source)}</textarea></label></div>${sectionFooter('model')}</section>`;
+  document.getElementById('editor').innerHTML = `<section class="panel"><div class="section-head"><h2>상품 정보</h2>${pill(overall(r))}</div><div class="fields"><label class="field">상품번호<input data-identity="number" value="${esc(r.number)}" ${disabled}></label><label class="field">상품명<input data-identity="name" value="${esc(r.name)}" ${disabled}></label></div><p class="help">사이즈 목록: ${p.sizes.map(esc).join(' · ')} · 기존 상품 정보와 연결됩니다.</p><div class="tools" style="margin-top:16px"><button class="primary" data-action="preview" ${!storageOK ? 'disabled' : ''}>고객 화면 미리보기</button><a href="#history">변경 이력 확인 ↓</a></div><p class="help">미리보기는 현재 수정본을 사용합니다. 검수 완료만으로 자동 노출되지 않습니다.</p></section>
+    <section class="panel" id="measurement-section">${heading('measurement','실측표','01 / MEASUREMENTS')}<p class="help" style="margin-bottom:12px">허리·총장은 필수입니다. 허벅지 단면(cm)은 선택 항목이며 실제 단면 측정 근거를 입력해야 합니다. 전체 누락 시 고객 화면에서 열을 숨기고, 일부 누락 시 미확인으로 표시합니다.</p>
+    <div class="scroll"><table><thead><tr><th scope="col">사이즈</th>${['허리','총장',THIGH,...r.measurement.extras].map(c => `<th scope="col">${esc(c)}(cm)${r.measurement.extras.includes(c) && role === 'author' ? ` <button data-remove-col="${esc(c)}" ${disabled} aria-label="${esc(c)} 삭제">×</button>` : ''}</th>`).join('')}</tr></thead><tbody>${p.sizes.map(size => `<tr><th scope="row">${esc(size)}</th>${['허리','총장',THIGH,...r.measurement.extras].map(col => `<td><input type="number" step="any" min="0" inputmode="decimal" aria-label="${esc(size)} ${esc(col)}(cm)" data-size="${esc(size)}" data-col="${esc(col)}" value="${esc(r.measurement.rows[size][col])}" placeholder="미입력" ${disabled}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="fields"><label class="field">허벅지 단면 측정 방법<textarea data-section="measurement" data-field="thighMethod" ${disabled}>${esc(r.measurement.thighMethod)}</textarea></label><label class="field">허벅지 단면 확인 자료<textarea data-section="measurement" data-field="thighSource" ${disabled}>${esc(r.measurement.thighSource)}</textarea></label></div>
+    ${checkbox('measurement','thighConfirmed','자료에서 실제 단면 측정값임을 확인했습니다.',r.measurement.thighConfirmed,disabled)}
+    ${r.measurement.legacyThigh ? `<div class="legacy"><h3>기존 허벅지 값 · ${r.measurement.legacyThigh.resolved ? '측정 기준 확인 기록 있음' : '확인 필요'}</h3><p class="help">측정 기준을 확인하기 전에는 단면 값으로 사용하지 않습니다. 이름만 바꾸거나 임의 환산하지 않습니다.</p><p>${p.sizes.map(size => `${esc(size)}: ${esc(r.measurement.legacyThigh.rows[size] || '미입력')}`).join(' · ')}</p><label class="field">기존 값 측정 기준 확인 기록<textarea data-section="measurement" data-field="legacyReason" ${disabled}>${esc(r.measurement.legacyReason)}</textarea></label>${role === 'author' ? '<button data-action="import-thigh" style="margin-top:10px">측정 기준 확인 후 기존 값 반영</button>' : ''}</div>` : ''}
+    ${role === 'author' ? `<div class="optional"><label class="field">추가 치수 이름<input id="extra-name" placeholder="예: 밑위" maxlength="30" ${disabled}></label><button data-action="add-col" ${disabled}>추가 치수 등록</button></div>` : ''}
+    <div class="fields"><label class="field">측정 방법<textarea data-section="measurement" data-field="method" ${disabled}>${esc(r.measurement.method)}</textarea></label><label class="field">정보 확인 자료<textarea data-section="measurement" data-field="source" ${disabled}>${esc(r.measurement.source)}</textarea></label></div>
+    ${checkbox('measurement','confirmed','정보 확인 여부 · 실측값과 확인 자료가 일치함을 확인했습니다.',r.measurement.confirmed,disabled)}${sectionFooter('measurement')}</section>
+    <section class="panel" id="model-section">${heading('model','모델 정보','02 / MODEL INFORMATION')}<div class="fields"><label class="field">모델 키(cm)<input type="number" min="0" step="any" inputmode="decimal" data-section="model" data-field="height" value="${esc(r.model.height)}" placeholder="미입력" ${disabled}></label><label class="field">모델 착용 사이즈<select data-section="model" data-field="size" ${disabled}><option value="">미입력</option>${p.sizes.map(size => `<option ${size === r.model.size ? 'selected' : ''}>${esc(size)}</option>`).join('')}</select></label><label class="field wide">모델 정보 공개 가능 여부<select data-section="model" data-field="permission" ${disabled}><option value="">미입력</option>${['공개 가능','공개 불가'].map(v => `<option ${v === r.model.permission ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label class="field wide">정보 확인 자료<textarea data-section="model" data-field="source" ${disabled}>${esc(r.model.source)}</textarea></label></div>
+    ${checkbox('model','confirmed','정보 확인 여부 · 모델 정보의 확인 자료와 공개 가능 여부를 확인했습니다.',r.model.confirmed,disabled)}${sectionFooter('model')}</section>`;
+  renderHistory();
 }
-// Save each edit without rebuilding the active input, preserving focus/caret.
+function renderHistory() {
+  const rows = store.history.filter(h => !h.productId || h.productId === selectedId).slice().reverse();
+  document.getElementById('history-body').innerHTML = rows.slice(0,historyLimit).map(h => `<tr><td>${esc(new Date(h.at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))}</td><td>${esc(h.actor)}</td><td>${esc(h.action)}${h.section ? `<br>${esc(SECTION_NAMES[h.section] || h.section)}` : ''}</td><td>${(h.changes || []).map(c => `<div><b>${esc(c.field)}</b>: ${esc(formatValue(c.before))} → ${esc(formatValue(c.after))}</div>`).join('')}</td></tr>`).join('') || '<tr><td colspan="4">변경 이력이 없습니다.</td></tr>';
+  document.getElementById('more-history').hidden = rows.length <= historyLimit;
+}
+function formatValue(value) {
+  if (value === '' || value === null || value === undefined) return '빈칸';
+  if (typeof value === 'boolean') return value ? '확인' : '미확인';
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T.*Z$/.test(value) && Number.isFinite(Date.parse(value))) return new Date(value).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+  return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
 function refreshValidation() {
   ['measurement','model'].forEach(key => {
     const s = record()[key], root = document.getElementById(`${key}-section`);
@@ -271,53 +374,107 @@ function refreshValidation() {
     document.getElementById(`${key}-validation`).innerHTML = validation(key);
     const request = root.querySelector('[data-action="request"]');
     if (request) request.disabled = !storageOK || errors(key).length > 0 || ['검수 대기','검수 완료'].includes(s.status);
-    root.querySelector('.status-line strong').textContent = s.published ? '켜짐' : '꺼짐';
+    root.querySelector('.status-line strong').textContent = liveSummary(key);
+    root.querySelector('[data-field="confirmed"]').checked = s.confirmed;
+    if (key === 'measurement') root.querySelector('[data-field="thighConfirmed"]').checked = s.thighConfirmed;
   });
   document.querySelector('#editor > .panel .pill').outerHTML = pill(overall(record()));
-  renderNav();
+  renderNav(); renderHistory();
 }
-document.getElementById('editor').addEventListener('input',event => {
-  const el = event.target, r = record();
+function saveEdit(el) {
   if (!storageOK) return;
-  if (el.dataset.feedback && role === 'reviewer') { r[el.dataset.feedback].feedback = el.value; persist(); return; }
-  if (role !== 'author') return;
-  if (el.dataset.identity) { r[el.dataset.identity] = el.value; markEdited(r.measurement); markEdited(r.model); }
-  else if (el.dataset.col) { r.measurement.rows[el.dataset.size][el.dataset.col] = el.value; markEdited(r.measurement); }
-  else if (el.dataset.field) { r[el.dataset.section][el.dataset.field] = el.value; markEdited(r[el.dataset.section]); }
+  const r = record(); let target,field,section,before,value = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.dataset.feedback && role === 'reviewer') { section = el.dataset.feedback; target = r[section]; field = 'feedback'; }
+  else if (role !== 'author') return;
+  else if (el.dataset.identity) { target = r; field = el.dataset.identity; section = ''; }
+  else if (el.dataset.col) { section = 'measurement'; target = r.measurement.rows[el.dataset.size]; field = el.dataset.col; }
+  else if (el.dataset.field) { section = el.dataset.section; target = r[section]; field = el.dataset.field; }
   else return;
+  before = target[field]; if (before === value) return; target[field] = value;
+  if (!el.dataset.feedback) {
+    if (!section) { markEdited(r.measurement); markEdited(r.model); }
+    else {
+      markEdited(r[section],field);
+      if (section === 'measurement' && [THIGH,'thighMethod','thighSource'].includes(field)) r.measurement.thighConfirmed = false;
+    }
+  }
+  const label = el.dataset.col ? `${el.dataset.size} ${field}(cm)` : ({number:'상품번호',name:'상품명',height:'모델 키(cm)',size:'모델 착용 사이즈',permission:'모델 정보 공개 가능 여부',method:'측정 방법',source:'정보 확인 자료',confirmed:'정보 확인 여부',thighMethod:'허벅지 단면 측정 방법',thighSource:'허벅지 단면 확인 자료',thighConfirmed:'실제 단면 측정값 확인',legacyReason:'기존 값 측정 기준 확인 기록',feedback:'수정 요청 사유'}[field] || field);
+  const previous = store.history.at(-1);
+  if (previous?.action === '수정본 저장' && previous.actor === actor() && previous.productId === selectedId && previous.section === section && previous.changes[0]?.field === label && Date.now() - Date.parse(previous.at) < 1200) { previous.changes[0].after = value; previous.at = now(); }
+  else history('수정본 저장',[{field:label,before,after:value}],section);
   if (persist()) refreshValidation();
-});
-document.getElementById('editor').addEventListener('click',event => {
-  const el = event.target.closest('button'); if (!el || el.disabled || !storageOK) return;
-  const action = el.dataset.action, key = el.dataset.section, r = record(), s = r[key];
-  if (role === 'author' && el.dataset.removeCol) {
-    const col = el.dataset.removeCol;
-    r.measurement.extras = r.measurement.extras.filter(c => c !== col);
-    product().sizes.forEach(size => delete r.measurement.rows[size][col]); markEdited(r.measurement);
+}
+document.getElementById('editor').addEventListener('input',event => saveEdit(event.target));
+function action(action,key,col) {
+  if (!storageOK) return false;
+  const r = record(), s = r[key]; let changes = [], section = key, message = '수정본 저장됨 · 기존 게시값 유지';
+  if (role === 'author' && action === 'remove-col' && r.measurement.extras.includes(col)) {
+    changes = [{field:`${col}(cm)`,before:product().sizes.map(size => [size,r.measurement.rows[size][col]]),after:'삭제'}];
+    r.measurement.extras = r.measurement.extras.filter(c => c !== col); product().sizes.forEach(size => delete r.measurement.rows[size][col]); markEdited(r.measurement); section = 'measurement';
   } else if (role === 'author' && action === 'add-col') {
-    const col = document.getElementById('extra-name').value.trim();
-    if (!col || ['허리','총장',...r.measurement.extras,'__proto__','constructor','prototype'].includes(col)) { document.getElementById('saved').textContent = '중복되지 않는 추가 치수 이름을 입력해주세요.'; return; }
-    r.measurement.extras.push(col); product().sizes.forEach(size => r.measurement.rows[size][col] = ''); markEdited(r.measurement);
-  } else if (role === 'author' && action === 'request' && !errors(key).length && !['검수 대기','검수 완료'].includes(s.status)) { s.status = '검수 대기'; s.published = false; }
-  else if (role === 'reviewer' && action === 'approve' && s.status === '검수 대기' && !errors(key).length) {
-    s.status = '검수 완료'; s.needsConfirmation = false; s.feedback = ''; s.published = key !== 'model' || s.permission === '공개 가능';
-  } else if (role === 'reviewer' && action === 'revision' && ['검수 대기','검수 완료'].includes(s.status)) {
-    if (!s.feedback.trim()) { document.getElementById('saved').textContent = '수정 요청 사유를 입력해주세요.'; document.querySelector(`[data-feedback="${key}"]`).focus(); return; }
-    s.status = '수정 요청'; s.published = false;
-  } else if (role === 'reviewer' && action === 'publish' && s.status === '검수 완료' && !errors(key).length && (key !== 'model' || s.permission === '공개 가능')) { s.published = !s.published; }
-  else return;
-  if (persist(action === 'approve' ? (s.published ? '검수 완료 · 고객 화면 반영됨' : '검수 완료 · 공개 불가 정보는 게시하지 않습니다.') : '브라우저에 저장됨')) render();
+    col = document.getElementById('extra-name').value.trim();
+    if (!col || col.includes('허벅지') || ['허리','총장',...r.measurement.extras,'__proto__','constructor','prototype'].includes(col)) { document.getElementById('saved').textContent = '허벅지는 전용 허벅지 단면(cm) 항목을 사용하세요. 다른 치수는 중복되지 않는 이름을 입력해주세요.'; return false; }
+    r.measurement.extras.push(col); product().sizes.forEach(size => r.measurement.rows[size][col] = ''); markEdited(r.measurement); section = 'measurement'; changes = [{field:'추가 치수',before:'',after:col}];
+  } else if (role === 'author' && action === 'import-thigh') {
+    const m = r.measurement;
+    if (!m.legacyThigh || !m.thighMethod.trim() || !m.thighSource.trim() || !m.thighConfirmed || !m.legacyReason.trim()) { document.getElementById('saved').textContent = '허벅지 단면 측정 방법·확인 자료·실제 단면 측정값 확인·기존 값 측정 기준 확인 기록을 입력해주세요.'; return false; }
+    if (product().sizes.some(size => String(m.legacyThigh.rows[size] ?? '').trim() && !positive(m.legacyThigh.rows[size]))) { document.getElementById('saved').textContent = '기존 허벅지 값에 양수가 아닌 값이 있습니다. 확인 자료에서 실제 단면 값을 확인하고 직접 입력해주세요.'; return false; }
+    if (product().sizes.some(size => String(m.rows[size][THIGH] ?? '').trim() && m.rows[size][THIGH] !== m.legacyThigh.rows[size])) { document.getElementById('saved').textContent = '입력한 단면 값과 기존 값이 다릅니다. 기존 값 반영은 빈칸에서만 진행해주세요.'; return false; }
+    changes = [{field:'기존 허벅지 → 허벅지 단면(cm)',before:clone(m.legacyThigh.rows),after:clone(m.legacyThigh.rows)},{field:'측정 기준 확인 기록',before:'',after:{method:m.thighMethod,source:m.thighSource,reason:m.legacyReason}}];
+    product().sizes.forEach(size => { const value = m.legacyThigh.rows[size]; if (positive(value)) m.rows[size][THIGH] = value; });
+    m.legacyThigh.resolved = true; markEdited(m); section = 'measurement';
+  } else if (role === 'author' && action === 'request' && s && !errors(key).length && !['검수 대기','검수 완료'].includes(s.status)) {
+    changes = [{field:'상태',before:s.status,after:'검수 대기'}]; s.status = '검수 대기';
+  } else if (role === 'reviewer' && action === 'approve' && s?.status === '검수 대기' && !errors(key).length) {
+    changes = [{field:'상태',before:s.status,after:'검수 완료'}]; s.status = '검수 완료'; s.needsConfirmation = false; s.feedback = ''; s.reviewedBy = actor(); s.reviewedAt = now(); message = '검수 완료 · 운영 관리자가 게시해야 반영됩니다.';
+  } else if (role === 'reviewer' && action === 'revision' && s && ['검수 대기','검수 완료'].includes(s.status)) {
+    if (!s.feedback.trim()) { document.getElementById('saved').textContent = '수정 요청 사유를 입력해주세요.'; document.querySelector(`[data-feedback="${key}"]`).focus(); return false; }
+    changes = [{field:'상태',before:s.status,after:'수정 요청'},{field:'사유',before:'',after:s.feedback}]; s.status = '수정 요청';
+  } else if (role === 'manager' && action === 'publish' && s?.status === '검수 완료' && !errors(key).length && (key !== 'model' || s.permission === '공개 가능')) {
+    const next = snapshot(r,key); changes = publicationChanges(r.live[key],next,key); r.live[key] = next; message = '게시 완료 · 고객 화면 반영됨';
+  } else if (role === 'manager' && action === 'stop' && r.live[key]?.visible) {
+    changes = [{field:'고객 화면 노출',before:'켜짐',after:'꺼짐'}]; r.live[key].visible = false; message = '노출 중지 · 고객 화면에서 숨김';
+  } else return false;
+  const names = {'remove-col':'추가 치수 삭제','add-col':'추가 치수 등록','import-thigh':'기존 값 측정 기준 확인 및 반영',request:'검수 요청',approve:'승인',revision:'수정 요청',publish:'게시',stop:'노출 중지'};
+  history(names[action],changes,section); if (!persist(message)) return false; render(); return true;
+}
+document.getElementById('editor').addEventListener('click',event => {
+  const el = event.target.closest('button'); if (!el || el.disabled) return;
+  if (el.dataset.action === 'preview') { openPreview(); return; }
+  action(el.dataset.removeCol ? 'remove-col' : el.dataset.action,el.dataset.section,el.dataset.removeCol);
 });
-document.getElementById('products').addEventListener('click',event => { const el = event.target.closest('[data-product]'); if (el) { selectedId = el.dataset.product; render(); } });
-document.getElementById('author-role').onclick = () => { role = 'author'; render(); };
-document.getElementById('reviewer-role').onclick = () => { role = 'reviewer'; render(); };
+function previewPayload() {
+  const r = record(), candidate = {number:r.number,name:r.name,live:{measurement:null,model:null}};
+  for (const key of ['measurement','model']) if (!errors(key).length && (key !== 'model' || r.model.permission === '공개 가능')) candidate.live[key] = snapshot(r,key,'미리보기');
+  return {type:'dailyfit:preview',productId:selectedId,store:{version:2,products:{[selectedId]:candidate}}};
+}
+function sendPreview() {
+  const frame = document.getElementById('preview-frame');
+  if (document.getElementById('preview-dialog').open && frame.contentWindow) frame.contentWindow.postMessage(previewPayload(),location.origin === 'null' ? '*' : location.origin);
+}
+function openPreview() {
+  if (!storageOK) return;
+  const list = ['measurement','model'].map(key => errors(key).length ? `${SECTION_NAMES[key]}: ${errors(key).join(' / ')}` : key === 'model' && record().model.permission === '공개 불가' ? '모델 정보: 공개 불가이므로 숨김' : `${SECTION_NAMES[key]}: 표시 가능`);
+  document.getElementById('preview-validation').textContent = list.join('\n');
+  document.getElementById('preview-dialog').showModal();
+  document.getElementById('preview-frame').src = 'a.html?preview=1';
+}
+window.addEventListener('message',event => {
+  const frame = document.getElementById('preview-frame');
+  if (event.origin === location.origin && event.source === frame.contentWindow && event.data?.type === 'dailyfit:preview-ready') sendPreview();
+});
+document.getElementById('close-preview').onclick = () => { document.getElementById('preview-dialog').close(); document.getElementById('preview-frame').src = 'about:blank'; };
+document.getElementById('more-history').onclick = () => { historyLimit += 30; renderHistory(); };
+document.getElementById('products').addEventListener('click',event => { const el = event.target.closest('[data-product]'); if (el) { selectedId = el.dataset.product; historyLimit = 30; render(); } });
+Object.keys(ROLES).forEach(key => { document.getElementById(`${key}-role`).onclick = () => { role = key; render(); }; });
 document.getElementById('reset').onclick = () => {
-  if (!confirm('데이터 초기화: 입력 내용과 검수·게시 상태를 지우고 빈칸·미입력으로 시작합니다. 계속할까요?')) return;
+  if (!confirm('데이터 초기화: 입력 내용·검수·게시 상태·변경 이력을 지우고 빈칸·미입력으로 시작합니다. 계속할까요?')) return;
   const next = initialStore(true);
-  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(next)); store = next; storageOK = true; document.getElementById('storage-error').hidden = true; document.getElementById('saved').textContent = '데이터 초기화 완료'; render(); }
+  next.history.push({at:now(),actor:actor(),productId:'',section:'',action:'데이터 초기화',changes:[{field:'초기값',before:'이전 데이터 및 이력',after:'빈칸 · 미입력 · 고객 화면 노출 꺼짐'}]});
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(next)); store = next; lastSaved = clone(next); storageOK = true; document.getElementById('storage-error').hidden = true; document.getElementById('saved').textContent = '데이터 초기화 완료'; render(); }
   catch { showError('데이터 초기화에 실패했습니다. 브라우저 저장 권한을 확인해주세요.'); render(); }
 };
-window.addEventListener('storage',event => { if (event.key === STORAGE_KEY || event.key === null) { load(); render(); document.getElementById('saved').textContent = '다른 탭의 변경 내용 반영됨'; } });
+window.addEventListener('storage',event => { if (event.key === STORAGE_KEY || event.key === null) { document.getElementById('preview-dialog').close(); load(); render(); document.getElementById('saved').textContent = '다른 탭의 변경 내용 반영됨'; } });
 load(); render();
 </script>
 </body>
