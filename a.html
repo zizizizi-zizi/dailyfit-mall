@@ -118,6 +118,7 @@
 </style>
 </head>
 <body>
+<p id="preview-notice" hidden style="max-width:430px;margin:auto;padding:10px 16px;background:#fff3d8;font-size:12px">고객 화면 미리보기 · 현재 수정본 · 실제 게시값은 변경되지 않습니다.</p>
 <div id="app"></div>
 
 <script>
@@ -203,37 +204,43 @@ const state = {
 // ===================================================
 const won = (n) => n.toLocaleString("ko-KR") + "원";
 const salePrice = (p) => Math.round(p.price * (100 - p.discount) / 100 / 100) * 100;
-// admin.html shares this versioned store. Only reviewed, published sections
-// enter the customer view; the original catalog is never a publication fallback.
+// Keep the storage key stable so older browser data can be migrated in admin.
 const ADMIN_STORAGE_KEY = "dailyfit.admin.v1";
-const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PREVIEW_MODE = new URLSearchParams(location.search).get("preview") === "1";
+let previewStore = null;
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const positive = value => String(value ?? "").trim() !== "" && Number.isFinite(Number(value)) && Number(value) > 0;
 function reviewedProduct(product) {
   const result = { ...product, measure: null, model: null };
   try {
-    const store = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY));
-    const record = store?.version === 1 ? store.products?.[product.id] : null;
-    if (!record || !record.number?.trim() || !record.name?.trim()) return result;
+    const store = PREVIEW_MODE ? previewStore : JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY));
+    const record = store?.products?.[product.id];
+    if (!record) return result;
     const sizes = product.sizes.map(s => s.size);
-    const measurement = record.measurement;
-    if (measurement?.status === "검수 완료" && measurement.published === true && measurement.source?.trim() &&
+    // V1 compatibility preserves only previously published values. Unverified
+    // legacy thigh numbers never become flat-width measurements by relabeling.
+    const published = key => store.version === 2 ? record.live?.[key] : store.version === 1 && record[key]?.status === "검수 완료" && record[key].published === true ? {number:record.number,name:record.name,data:record[key],visible:true} : null;
+    const measureLive = published("measurement"), modelLive = published("model");
+    const measurement = measureLive?.visible === true ? measureLive.data : null;
+    if (measureLive?.number?.trim() && measureLive.name?.trim() && measurement?.source?.trim() &&
         sizes.every(size => positive(measurement.rows?.[size]?.["허리"]) && positive(measurement.rows?.[size]?.["총장"]))) {
-      const extras = Array.isArray(measurement.extras) ? measurement.extras.filter(c => typeof c === "string" && c !== "허리" && c !== "총장" && sizes.some(s => positive(measurement.rows[s][c]))) : [];
-      const cols = ["허리", "총장", ...new Set(extras)];
+      const thighVerified = measurement.thighConfirmed === true && measurement.thighMethod?.trim() && measurement.thighSource?.trim();
+      const extras = Array.isArray(measurement.extras) ? measurement.extras.filter(c => typeof c === "string" && !c.includes("허벅지") && c !== "허리" && c !== "총장" && sizes.some(s => positive(measurement.rows[s][c]))) : [];
+      const cols = ["허리", "총장", ...(thighVerified && sizes.some(size => positive(measurement.rows[size]["허벅지 단면"])) ? ["허벅지 단면"] : []), ...new Set(extras)];
       result.measure = { cols: cols.map(escapeHTML), rows: Object.fromEntries(sizes.map(size => [size,
-        cols.map(c => positive(measurement.rows[size][c]) ? Number(measurement.rows[size][c]) : "—")])) };
+        cols.map(c => positive(measurement.rows[size][c]) ? Number(measurement.rows[size][c]) : "미확인")])) };
+      result.name = escapeHTML(measureLive.name);
     }
-    const model = record.model;
-    if (model?.status === "검수 완료" && model.published === true && model.source?.trim() && model.permission === "공개 가능" && positive(model.height) && sizes.includes(model.size)) {
+    const model = modelLive?.visible === true ? modelLive.data : null;
+    if (modelLive?.number?.trim() && modelLive.name?.trim() && model?.source?.trim() && model.permission === "공개 가능" && positive(model.height) && sizes.includes(model.size)) {
       result.model = { height: Number(model.height), size: escapeHTML(model.size) };
+      if (!result.measure) result.name = escapeHTML(modelLive.name);
     }
-    // Product names are user input and are interpolated in the existing templates.
-    if (result.measure || result.model) result.name = escapeHTML(record.name);
   } catch { /* Unavailable or damaged storage keeps unverified data hidden. */ }
   return result;
 }
-const findProduct = (id) => {
-  const product = PRODUCTS.find((p) => p.id === id);
+const findProduct = id => {
+  const product = PRODUCTS.find(p => p.id === id);
   return product ? reviewedProduct(product) : undefined;
 };
 const cartCount = () => state.cart.reduce((s, i) => s + i.qty, 0);
@@ -310,9 +317,9 @@ function DetailPage() {
   const sizeTable = p.measure ? `
     <div class="size-table">
       <h4>실측 사이즈 (cm)</h4>
-      <table><tr><th>사이즈</th>${p.measure.cols.map((c) => `<th>${c}</th>`).join("")}</tr>
+      <div class="measure-scroll" tabindex="0" role="region" aria-label="사이즈별 실측표"><table><tr><th>사이즈</th>${p.measure.cols.map((c) => `<th>${c}(cm)</th>`).join("")}</tr>
       ${Object.entries(p.measure.rows).map(([s, v]) => `<tr><td>${s}</td>${v.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}
-      </table>
+      </table></div>
     </div>` : "";
   return `${topBar(true)}
     <div class="hero">${productImage(p, 220)}<span class="counter">1/5</span></div>
@@ -341,6 +348,7 @@ function DetailPage() {
 // Inspect window.dailyfitEvents or listen for "dailyfit:size-event" for validation.
 window.dailyfitEvents = [];
 function trackSizeEvent(event, extra = {}) {
+  if (PREVIEW_MODE) return;
   const entry = { event, productId: state.productId, timestamp: Date.now(), ...extra };
   window.dailyfitEvents.push(entry);
   if (window.dailyfitEvents.length > 500) window.dailyfitEvents.shift();
@@ -366,7 +374,7 @@ function MeasurementPanel(p) {
   return `<section class="measure-panel" id="measurement-panel" aria-label="실측 사이즈" ${state.measureOpen ? "" : "hidden"}>
     <h4>실측 사이즈 (cm)</h4>
     <div class="measure-scroll" tabindex="0" role="region" aria-label="사이즈별 실측표">
-      <table><thead><tr><th scope="col">사이즈</th>${p.measure.cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
+      <table><thead><tr><th scope="col">사이즈</th>${p.measure.cols.map((c) => `<th scope="col">${c}(cm)</th>`).join("")}</tr></thead>
       <tbody>${Object.entries(p.measure.rows).map(([size, values]) => `<tr class="${state.selectedSize === size ? "selected-size" : ""}"><th scope="row">${size}</th>${values.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>
     </div>
   </section>`;
@@ -377,7 +385,7 @@ function OptionSheet(p) {
     <div class="sheet" role="dialog" aria-label="옵션 선택">
       <div class="handle"></div>
       <div class="sheet-head"><b>옵션 선택</b>
-        ${p.measure ? `<button id="measure-toggle" class="measure-toggle" aria-expanded="${state.measureOpen}" aria-controls="measurement-panel" onclick="toggleMeasure()">실측표 보기</button>` : ""}
+        ${p.measure ? `<button id="measure-toggle" class="measure-toggle" aria-expanded="${state.measureOpen}" aria-controls="measurement-panel" onclick="toggleMeasure()">${state.measureOpen ? "실측표 접기" : "실측표 보기"}</button>` : ""}
       </div>
       <div class="sheet-content">
         ${p.model ? `<p class="model-info">모델 키 ${p.model.height}cm · ${p.model.size} 착용</p>` : ""}
@@ -397,6 +405,7 @@ function OptionSheet(p) {
 }
 
 function addToCart(buyNow) {
+  if (PREVIEW_MODE) { toast("미리보기에서는 구매하지 않습니다."); return; }
   if (!state.selectedSize) { state.warn = true; render(); return; }
   const item = state.cart.find((i) => i.id === state.productId && i.size === state.selectedSize);
   if (item) item.qty += 1; else state.cart.push({ id: state.productId, size: state.selectedSize, qty: 1 });
@@ -448,8 +457,21 @@ function render() {
 }
 // The storage event updates an already-open customer tab after approval/reset.
 window.addEventListener("storage", event => {
-  if (event.key === ADMIN_STORAGE_KEY || event.key === null) render();
+  if (!PREVIEW_MODE && (event.key === ADMIN_STORAGE_KEY || event.key === null)) render();
 });
+window.addEventListener("message", event => {
+  if (!PREVIEW_MODE || window.parent === window || event.source !== window.parent || event.origin !== location.origin || event.data?.type !== "dailyfit:preview") return;
+  const product = PRODUCTS.find(p => p.id === event.data.productId);
+  if (!product || event.data.store?.version !== 2) return;
+  previewStore = event.data.store;
+  state.page = "detail"; state.productId = product.id; state.sheetOpen = true;
+  state.measureOpen = false; state.selectedSize = null;
+  render();
+});
+if (PREVIEW_MODE) {
+  document.getElementById("preview-notice").hidden = false;
+  if (window.parent !== window) window.parent.postMessage({type:"dailyfit:preview-ready"},location.origin === "null" ? "*" : location.origin);
+}
 window.addEventListener("pageshow", () => render());
 render();
 </script>
